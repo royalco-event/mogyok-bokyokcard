@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 복욕 · 신년복욕카드</title>
+<meta property="og:title" content="2027 福浴 신년복욕카드"><meta name="theme-color" content="#E8E5DC">
+<style>
+@font-face{font-family:'Moneygraphy Rounded';src:url(Moneygraphy-Rounded.otf) format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Pretendard';src:url(Pretendard-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Pretendard';src:url(Pretendard-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#E8E5DC;font-family:'Pretendard',sans-serif;-webkit-text-size-adjust:100%}
+.app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:calc(env(safe-area-inset-top,0px) + 56px) 0 24px}
+.card{all:unset;cursor:pointer;display:block;width:min(392px,96vw);aspect-ratio:342/513;perspective:1200px;container-type:inline-size;-webkit-tap-highlight-color:transparent}
+.flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1)}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 30px rgba(0,0,0,.18);color:#1D1D1B}
+.face img.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.back{transform:rotateY(180deg)}
+.txt{position:absolute;left:7.6cqw;right:7.6cqw;top:6.4cqw;height:105.6cqw;display:flex;flex-direction:column;gap:2.3cqw}
+.no{font-size:3.5cqw;font-weight:700;color:#1F7A33}
+h1{margin:0;font-family:'Moneygraphy Rounded','Pretendard',sans-serif;font-size:6.14cqw;line-height:1.35;font-weight:400}
+.sub{margin:0;font-size:3.8cqw;line-height:1.55;color:#4A4A47}
+.det{margin:1.2cqw 0 0;font-size:3.65cqw;line-height:1.65}
+.lucky{margin-top:auto;display:flex;flex-direction:column;gap:2.9cqw;border-top:1px solid #D9D6CC;padding-top:4.1cqw}
+.row{display:flex;align-items:center;gap:2.9cqw}
+.row img{width:3.51cqw;height:3.51cqw;display:block;object-fit:contain}
+.row .l{font-size:3.5cqw;color:#4A4A47;width:21.6cqw}
+.row .v{font-size:4.1cqw;font-weight:700}
+.hint{font-size:14px;color:#4A4A47;min-height:20px}
+.share{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:calc(60px + env(safe-area-inset-bottom,0px));align-items:flex-start;padding-top:20px;background:#1F7A33;color:#fff;font-size:16px;font-weight:700;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){.flip{transition:none}}
+</style></head><body>
+<div class="app"><div class="stage">
+<button class="card" id="card" aria-label="카드 뒷면 보기"><div class="flip" id="flip">
+<div class="face"><img class="bg" src="front.jpg" alt="2027 福浴 새해 복욕복 많이 받으세요"></div>
+<div class="face back"><img class="bg" src="back.jpg" alt="">
+<div class="txt"><span class="no">2027 謹賀新沐浴 · NO. 01</span>
+<h1>복이 콸콸<br>쏟아지는 한 해</h1><p class="sub">전생에 목욕탕을 지으셨군요.</p><p class="det">올해는 복이 마를 날이 없어요. 욕조에 물을 받듯 좋은 일이 차곡차곡 차오르고, 넘칠 때쯤엔 주변 사람들까지 적셔 줄 거예요. 입욕제를 한 알 풀고, 쏟아지는 복을 맞이해 보세요.</p>
+<div class="lucky"><div class="row"><img src="bath.png" alt=""><span class="l">행운의 목욕법</span><span class="v">매일매일 목욕</span></div>
+<div class="row"><img src="clover.png" alt=""><span class="l">행운의 목욕템</span><span class="v">입욕제</span></div></div></div></div>
+</div></button>
+<span class="hint" id="hint"></span></div>
+<button class="share" id="share">공유하기</button></div>
+<script>
+var flip=document.getElementById('flip'),hint=document.getElementById('hint'),card=document.getElementById('card'),sb=document.getElementById('share');
+function set(on){flip.classList.toggle('on',on);hint.textContent=on?'다시 누르면 앞면으로 돌아가요':'';card.setAttribute('aria-label',on?'카드 앞면 보기':'카드 뒷면 보기')}
+var t=setTimeout(function(){set(true)},700);
+card.addEventListener('click',function(){clearTimeout(t);set(!flip.classList.contains('on'))});
+var c;function done(){sb.textContent='링크가 복사됐어요';clearTimeout(c);c=setTimeout(function(){sb.textContent='공유하기'},2000)}
+function fb(){try{var x=document.createElement('textarea');x.value=location.href;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();document.execCommand('copy');document.body.removeChild(x);done()}catch(e){}}
+sb.addEventListener('click',function(){try{navigator.clipboard.writeText(location.href).then(done,fb)}catch(e){fb()}});
+</script></body></html>
